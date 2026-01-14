@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel Docente | Tutorías ULEAM</title>
+    <link rel="stylesheet" href="Dashboard Docente.css">
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <script src="Dashboard Docente.js" defer></script>
+</head>
+<body>
+    <div id="app" class="dashboard-wrapper">
+        <nav class="sidebar" :class="{ 'sidebar-active': menuAbierto }">
+            <div>
+                <h2>Sistema Tutorías</h2>
+                <ul>
+                    <li><a href="#" class="active">Mis Tutorías</a></li>
+                    <li><a href="#">Calendario</a></li>
+                    <li><a href="#">Notificaciones</a></li>
+                </ul>
+            </div>
+            <div class="sidebar-footer">
+                <a href="Login.html" class="logout-link">🚪 Cerrar Sesión</a>
+                <p class="footer-tag">© 2025 ULEAM</p>
+            </div>
+        </nav>
+
+        <main class="main-content">
+            <header class="welcome-section">
+                <h1>¡Bienvenido, Docente!</h1>
+                <p>Gestione sus sesiones de refuerzo académico aquí.</p>
+            </header>
+
+            <div class="tutoria-grid">
+                <section class="card create-section">
+                    <h3>Crear Nueva Tutoría</h3>
+                    <form @submit.prevent="registrarTutoria" v-if="!registroExitoso">
+                        <div class="form-group">
+                            <input type="text" v-model="nuevaTutoria.nombre" placeholder="Tema de la tutoría" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="datetime-local" v-model="nuevaTutoria.fecha" required>
+                        </div>
+                        <div class="form-group">
+                            <textarea v-model="nuevaTutoria.descripcion" placeholder="Detalles o requisitos" rows="3" required></textarea>
+                        </div>
+                        <div class="form-group">
+                            <select v-model="nuevaTutoria.materia" required>
+                                <option value="">Seleccione Materia</option>
+                                <option value="Matemáticas">Matemáticas</option>
+                                <option value="Física">Física</option>
+                                <option value="Programación">Programación</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn-primary">Registrar Tutoría</button>
+                    </form>
+
+                    <div class="success-alert" v-else>
+                        <span>✅</span>
+                        <p>Tutoría guardada con éxito</p>
+                        <button @click="resetearFormulario" class="btn-outline">Crear otra</button>
+                    </div>
+                </section>
+
+                <section class="card list-section">
+                    <div class="list-header">
+                        <h3>Tutorías Recientes</h3>
+                        <button @click="descargarReporte" class="btn-export">📄 Exportar (JSON)</button>
+                    </div>
+                    
+                    <div class="recent-list">
+                        <div v-for="(item, index) in listaTutorias" :key="index" class="recent-item">
+                            <div class="item-info">
+                                <strong>{{ item.nombre }}</strong>
+                                <span>{{ item.materia }} - {{ item.fecha }}</span>
+                            </div>
+                        </div>
+                        <p v-if="listaTutorias.length === 0" class="empty-msg">No hay tutorías registradas.</p>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

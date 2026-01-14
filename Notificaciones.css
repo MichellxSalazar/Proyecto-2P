@@ -1,0 +1,405 @@
+/* Estilos generales */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+:root {
+    --primary-color: #2c5aa0;
+    --secondary-color: #1e3f73;
+    --accent-color: #2c5aa0;
+    --light-color: #f8f9fa;
+    --dark-color: #343a40;
+    --gray-light: #e9ecef;
+    --gray-medium: #6c757d;
+    --gray-dark: #495057;
+    --success-color: #27ae60;
+    --warning-color: #f39c12;
+    --danger-color: #e74c3c;
+    --info-color: #3498db;
+    --accepted-color: #27ae60;
+    --reminder-color: #f39c12;
+    --rejected-color: #e74c3c;
+    --update-color: #3498db;
+    --material-color: #9b59b6;
+    --system-color: #95a5a6;
+}
+
+body {
+    background-color: #f5f7fa;
+    color: #333;
+    line-height: 1.6;
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 250px;
+    background-color: var(--primary-color);
+    padding: 20px;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100vh;
+}
+
+.sidebar h2 {
+    font-size: 1.5rem;
+    margin-bottom: 30px;
+    color: white;
+    font-weight: 700;
+}
+
+.sidebar ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+.sidebar ul li {
+    margin: 15px 0;
+}
+
+.sidebar ul li a {
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1.1rem;
+    display: block;
+    padding: 10px;
+    transition: background-color 0.3s;
+    border-radius: 6px;
+}
+
+.sidebar ul li a:hover {
+    background-color: var(--secondary-color);
+}
+
+.sidebar ul li a.active {
+    background-color: #1a3d6e;
+}
+
+/* Sidebar Footer */
+.sidebar-footer {
+    margin-top: auto;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.logout-menu-item {
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    padding: 10px;
+    transition: background-color 0.3s;
+    border-radius: 6px;
+    gap: 12px;
+}
+
+.logout-menu-item:hover {
+    background-color: var(--secondary-color);
+}
+
+.logout-icon {
+    font-size: 1.2rem;
+    width: 24px;
+    text-align: center;
+}
+
+.logout-text {
+    flex: 1;
+}
+
+.footer-text {
+    font-size: 0.9rem;
+    color: rgba(255,255,255,0.8);
+    margin-top: 10px;
+}
+
+/* Main Content */
+.main-content {
+    flex: 1;
+    padding: 20px;
+    background-color: white;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+.welcome-section {
+    margin-bottom: 30px;
+}
+
+.welcome-section h1 {
+    font-size: 2.2rem;
+    color: var(--dark-color);
+    margin-bottom: 10px;
+}
+
+.welcome-section p {
+    color: var(--gray-medium);
+    font-size: 1.1rem;
+}
+
+/* Contenedor principal */
+.main-container {
+    display: flex;
+    gap: 30px;
+    align-items: flex-start;
+}
+
+/* Notifications Section */
+.notifications-section {
+    flex: 2;
+    background-color: var(--light-color);
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+}
+
+.notifications-header {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.notifications-header h3 {
+    margin: 0;
+    font-size: 1.3rem;
+}
+
+.notification-count {
+    background-color: var(--accent-color);
+    color: white;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+/* Lista de notificaciones */
+.notification-list {
+    list-style-type: none;
+    padding-left: 0;
+    max-height: 600px;
+    overflow-y: auto;
+}
+
+.notification-item {
+    background-color: white;
+    padding: 20px;
+    border-left: 4px solid var(--primary-color);
+    margin: 0;
+    border-bottom: 1px solid var(--gray-light);
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.notification-item:hover {
+    background-color: var(--gray-light);
+    transform: translateX(5px);
+}
+
+.notification-item.selected {
+    background-color: #e8f5e8;
+    border-left-color: var(--success-color);
+    transform: translateX(5px);
+}
+
+.notification-title {
+    font-weight: 600;
+    color: var(--dark-color);
+    margin-bottom: 8px;
+    font-size: 1.1rem;
+}
+
+.notification-description {
+    color: var(--gray-medium);
+    font-size: 0.9rem;
+    margin-bottom: 10px;
+    line-height: 1.4;
+}
+
+.notification-time {
+    color: var(--gray-dark);
+    font-size: 0.8rem;
+}
+
+/* Tipos de notificaciones para estudiante */
+.notification-accepted {
+    border-left-color: var(--accepted-color);
+}
+
+.notification-reminder {
+    border-left-color: var(--reminder-color);
+}
+
+.notification-rejected {
+    border-left-color: var(--rejected-color);
+}
+
+.notification-update {
+    border-left-color: var(--update-color);
+}
+
+.notification-material {
+    border-left-color: var(--material-color);
+}
+
+.notification-system {
+    border-left-color: var(--system-color);
+}
+
+/* Details Section */
+.details-section {
+    flex: 1;
+    min-width: 350px;
+    background-color: var(--light-color);
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+}
+
+.details-header {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+
+.details-header h3 {
+    margin: 0;
+    font-size: 1.3rem;
+}
+
+.details-content {
+    padding: 25px 20px;
+    min-height: 400px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Estado sin selección */
+.no-selection {
+    text-align: center;
+    color: var(--gray-medium);
+}
+
+.no-selection-icon {
+    font-size: 3rem;
+    margin-bottom: 15px;
+    opacity: 0.5;
+}
+
+.no-selection p {
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+/* Información de la notificación */
+.notification-info {
+    width: 100%;
+}
+
+.info-item {
+    background-color: white;
+    padding: 15px;
+    margin-bottom: 15px;
+    border-radius: 6px;
+    border-left: 4px solid var(--primary-color);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.info-item strong {
+    color: var(--dark-color);
+    display: block;
+    margin-bottom: 5px;
+    font-size: 0.9rem;
+}
+
+.info-item span {
+    color: var(--gray-dark);
+    font-size: 1rem;
+    line-height: 1.4;
+}
+
+/* Acciones */
+.info-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+    flex-direction: column;
+}
+
+.btn-action {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background-color 0.3s;
+    width: 100%;
+}
+
+.btn-action:hover {
+    background-color: var(--secondary-color);
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .main-container {
+        flex-direction: column;
+    }
+    
+    .details-section {
+        min-width: auto;
+        width: 100%;
+    }
+}
+
+@media (max-width: 768px) {
+    body {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        height: auto;
+        padding: 15px;
+    }
+
+    .main-content {
+        padding: 15px;
+    }
+
+    .main-container {
+        gap: 20px;
+    }
+
+    .notifications-section,
+    .details-section {
+        max-width: 100%;
+    }
+
+    .details-content {
+        min-height: 300px;
+        padding: 20px 15px;
+    }
+
+    .notification-item {
+        padding: 15px;
+    }
+}

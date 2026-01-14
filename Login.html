@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tutorías Académicas ULEAM - Iniciar Sesión</title>
+    <link rel="stylesheet" href="Login.css">
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <script src="Login.js" defer></script>
+</head>
+<body>
+    <div id="app">
+        <header>
+            <div class="container">
+                <nav class="navbar">
+                    <div class="logo">
+                        <span class="logo-icon">📚</span>
+                        <h1>Tutorías Académicas ULEAM</h1>
+                    </div>
+                    <ul class="nav-links">
+                        <li><a href="#">Inicio</a></li>
+                        <li><a href="#">Ayuda</a></li>
+                        <li class="university-logo">
+                            <img src="Login.png" alt="Logo ULEAM" class="contacto-imagen">
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        </header>
+
+        <main>
+            <div class="login-wrapper">
+                <div class="login-container">
+                    <div class="login-header">
+                        <h2>Iniciar Sesión</h2>
+                        <p>Accede al Sistema de Tutorías</p>
+                    </div>
+                    
+                    <form class="login-form" @submit.prevent="procesarLogin">
+                        <div class="form-group">
+                            <label>Usuario</label>
+                            <input type="text" v-model="usuario.email" placeholder="usuario@live.uleam.edu.ec" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Contraseña</label>
+                            <input type="password" v-model="usuario.password" placeholder="Ingresa tu contraseña" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Tipo de Usuario</label>
+                            <select v-model="usuario.rol" required>
+                                <option value="">Selecciona tu rol:</option>
+                                <option value="estudiante">Estudiante</option>
+                                <option value="docente">Docente</option>
+                            </select>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary">Entrar al Sistema</button>
+                        
+                        <div class="login-options">
+                            <a href="#">¿Olvidaste tu contraseña?</a>
+                        </div>
+                        
+                        <button type="button" class="btn btn-export" @click="exportarDatosJSON">
+                            📄 Descargar Historial (JSON)
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <div class="container">
+                <p class="copyright">© 2025 Tutorías Académicas ULEAM - Universidad Laica Eloy Alfaro de Manabí</p>
+            </div>
+        </footer>
+    </div>
+</body>
+</html>

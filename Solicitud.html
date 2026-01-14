@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solicitar Tutoría | ULEAM</title>
+    <link rel="stylesheet" href="Solicitud.css">
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <script src="Solicitud.js" defer></script>
+</head>
+<body>
+    <div id="app" class="layout-container">
+        <nav class="sidebar">
+            <div>
+                <h2>Tutorías ULEAM</h2>
+                <ul>
+                    <li><a href="Dashboard.html">Mis Tutorías</a></li>
+                    <li><a href="Solicitud.html" class="active">Solicitar Tutoría</a></li>
+                    <li><a href="#">Calendario</a></li>
+                </ul>
+            </div>
+            <div class="sidebar-footer">
+                <a href="Login.html" class="logout-link">🚪 Salir</a>
+            </div>
+        </nav>
+
+        <main class="content">
+            <header class="header">
+                <h1>Nueva Solicitud</h1>
+                <p>Completa los datos para agendar tu sesión de refuerzo.</p>
+            </header>
+
+            <div class="grid-container">
+                <section class="card form-section">
+                    <form @submit.prevent="enviarSolicitud" v-if="!enviado">
+                        <div class="form-group">
+                            <label>Selecciona al Docente</label>
+                            <select v-model="form.docenteId" required @change="actualizarDocente">
+                                <option value="">Elegir docente...</option>
+                                <option v-for="d in docentes" :key="d.id" :value="d.id">
+                                    {{ d.nombre }}
+                                </option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Tema de la Tutoría</label>
+                            <input type="text" v-model="form.tema" placeholder="Ej: Derivadas parciales" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Fecha Preferida</label>
+                            <input type="date" v-model="form.fecha" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Mensaje para el Docente</label>
+                            <textarea v-model="form.mensaje" rows="4" placeholder="Explica brevemente tu duda..."></textarea>
+                        </div>
+
+                        <button type="submit" class="btn-submit">Enviar Solicitud</button>
+                    </form>
+
+                    <div v-else class="success-msg">
+                        <div class="icon">📩</div>
+                        <h3>¡Solicitud Enviada!</h3>
+                        <p>El docente revisará tu petición y recibirás una notificación pronto.</p>
+                        <button @click="resetForm" class="btn-outline">Solicitar otra</button>
+                    </div>
+                </section>
+
+                <aside class="card info-section">
+                    <h3>Información del Docente</h3>
+                    <div v-if="docenteSeleccionado" class="docente-preview">
+                        <div class="avatar">{{ docenteSeleccionado.nombre[0] }}</div>
+                        <h4>{{ docenteSeleccionado.nombre }}</h4>
+                        <p class="tag">{{ docenteSeleccionado.especialidad }}</p>
+                        <p class="disponibilidad">📍 {{ docenteSeleccionado.ubicacion }}</p>
+                    </div>
+                    <div v-else class="empty-info">
+                        <p>Selecciona un docente para ver sus detalles.</p>
+                    </div>
+                </aside>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

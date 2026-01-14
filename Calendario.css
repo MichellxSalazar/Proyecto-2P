@@ -1,0 +1,58 @@
+:root {
+    --primary: #2c5aa0;
+    --accent: #e74c3c;
+    --bg: #f8f9fa;
+    --white: #ffffff;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+body { background: var(--bg); display: flex; min-height: 100vh; }
+
+.app-container { display: flex; width: 100%; }
+
+/* Sidebar */
+.sidebar { width: 250px; background: var(--primary); color: white; padding: 30px; display: flex; flex-direction: column; justify-content: space-between; }
+.sidebar h2 { font-size: 1.2rem; margin-bottom: 30px; }
+.sidebar ul { list-style: none; }
+.sidebar a { color: white; text-decoration: none; display: block; padding: 12px; border-radius: 8px; margin-bottom: 5px; }
+.sidebar a.active { background: rgba(255,255,255,0.2); font-weight: bold; }
+
+/* Main */
+.content { flex: 1; padding: 40px; }
+.calendar-layout { display: grid; grid-template-columns: 1fr 300px; gap: 30px; margin-top: 20px; }
+
+.calendar-card, .details-card { background: var(--white); border-radius: 15px; padding: 25px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
+
+/* Grid del Calendario */
+.calendar-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+.calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px; }
+.day-name { text-align: center; font-weight: bold; color: var(--primary); padding-bottom: 10px; }
+
+.day-cell {
+    aspect-ratio: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    cursor: pointer;
+    background: #fdfdfd;
+    border: 1px solid #eee;
+    position: relative;
+    transition: 0.2s;
+}
+
+.day-cell:hover { background: #f0f4f8; }
+.day-cell.is-selected { border: 2px solid var(--primary); background: #eef4ff; }
+.day-cell.has-event { font-weight: bold; color: var(--primary); }
+
+.dot { width: 6px; height: 6px; background: var(--accent); border-radius: 50%; margin-top: 4px; }
+
+/* Detalles */
+.badge { background: #eef4ff; color: var(--primary); padding: 5px 10px; border-radius: 5px; font-size: 0.75rem; display: inline-block; margin-bottom: 10px; }
+.event-detail h4 { margin-bottom: 10px; }
+.event-detail p { font-size: 0.9rem; color: #555; margin-bottom: 5px; }
+
+@media (max-width: 900px) {
+    .calendar-layout { grid-template-columns: 1fr; }
+}

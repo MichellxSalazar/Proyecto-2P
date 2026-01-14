@@ -1,0 +1,88 @@
+:root {
+    --primary: #2c5aa0;
+    --success: #27ae60;
+    --text-dark: #333;
+    --bg-gray: #f4f7fa;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+
+body { background: var(--bg-gray); }
+
+.app-layout { display: flex; min-height: 100vh; }
+
+/* Sidebar Responsiva */
+.sidebar {
+    width: 250px;
+    background: var(--primary);
+    color: white;
+    padding: 30px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.sidebar h2 { font-size: 1.3rem; margin-bottom: 30px; }
+.sidebar ul { list-style: none; }
+.sidebar a { color: white; text-decoration: none; display: block; padding: 12px; border-radius: 8px; margin-bottom: 10px; }
+.sidebar a.active { background: rgba(255,255,255,0.2); font-weight: bold; }
+
+/* Contenido */
+.main-content { flex: 1; padding: 30px; }
+.main-header { margin-bottom: 30px; }
+.main-header h1 { color: var(--primary); }
+
+/* Grid de Tutorías */
+.tutoria-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.tutoria-card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s;
+}
+
+.tutoria-card:hover { transform: translateY(-5px); }
+
+.card-badge {
+    background: #eef4ff;
+    color: var(--primary);
+    padding: 10px 15px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.card-content { padding: 20px; flex: 1; }
+.card-content h3 { margin-bottom: 10px; color: var(--text-dark); }
+.card-content .date { font-size: 0.9rem; color: #666; margin-bottom: 10px; }
+.card-content .description { font-size: 0.95rem; line-height: 1.5; color: #555; }
+
+.card-footer { padding: 15px; border-top: 1px solid #eee; }
+
+.btn-action {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn-primary { background: var(--primary); color: white; }
+.btn-success { background: var(--success); color: white; }
+
+/* Mobile Adjustments */
+@media (max-width: 768px) {
+    .app-layout { flex-direction: column; }
+    .sidebar { width: 100%; height: auto; padding: 15px; }
+    .main-content { padding: 15px; }
+}

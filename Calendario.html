@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calendario Estudiante | ULEAM</title>
+    <link rel="stylesheet" href="Calendario.css">
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <script src="Calendario.js" defer></script>
+</head>
+<body>
+    <div id="app" class="app-container">
+        <nav class="sidebar">
+            <div>
+                <h2>ULEAM Tutorías</h2>
+                <ul>
+                    <li><a href="Dashboard.html">Mis Tutorías</a></li>
+                    <li><a href="Solicitud.html">Solicitar Tutoría</a></li>
+                    <li><a href="Calendario.html" class="active">Calendario</a></li>
+                </ul>
+            </div>
+            <div class="sidebar-footer">
+                <a href="Login.html" class="logout-link">🚪 Salir</a>
+            </div>
+        </nav>
+
+        <main class="content">
+            <header class="header">
+                <h1>Mi Agenda Académica</h1>
+                <p>Gestiona tus horarios y sesiones confirmadas.</p>
+            </header>
+
+            <div class="calendar-layout">
+                <section class="calendar-card">
+                    <div class="calendar-header">
+                        <button @click="cambiarMes(-1)">◀</button>
+                        <h2>{{ nombreMesActual }} {{ anioActual }}</h2>
+                        <button @click="cambiarMes(1)">▶</button>
+                    </div>
+                    <div class="calendar-grid">
+                        <div v-for="dia in diasSemana" :key="dia" class="day-name">{{ dia }}</div>
+                        <div 
+                            v-for="n in diasEnMes" 
+                            :key="n" 
+                            :class="['day-cell', { 'has-event': tieneEvento(n), 'is-selected': diaSeleccionado === n }]"
+                            @click="seleccionarDia(n)"
+                        >
+                            {{ n }}
+                            <div v-if="tieneEvento(n)" class="dot"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <aside class="details-card">
+                    <h3>Detalles del Día</h3>
+                    <div v-if="eventoSeleccionado" class="event-detail">
+                        <div class="badge">{{ eventoSeleccionado.materia }}</div>
+                        <h4>{{ eventoSeleccionado.nombre }}</h4>
+                        <p>⏰ {{ eventoSeleccionado.hora || 'Hora por confirmar' }}</p>
+                        <p>📍 {{ eventoSeleccionado.ubicacion || 'Aula Virtual / Presencial' }}</p>
+                        <hr>
+                        <small>{{ eventoSeleccionado.descripcion }}</small>
+                    </div>
+                    <div v-else class="empty-detail">
+                        <p>Selecciona un día marcado con un punto para ver tu tutoría.</p>
+                    </div>
+                </aside>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

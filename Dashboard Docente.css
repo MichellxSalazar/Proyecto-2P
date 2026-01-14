@@ -1,0 +1,108 @@
+:root {
+    --primary: #2c5aa0;
+    --bg-body: #f4f7f6;
+    --white: #ffffff;
+    --text: #333;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: sans-serif; }
+
+body { background: var(--bg-body); color: var(--text); }
+
+.dashboard-wrapper { display: flex; min-height: 100vh; }
+
+/* Estilos de la Sidebar responsiva */
+.sidebar {
+    width: 260px;
+    background: var(--primary);
+    color: white;
+    padding: 30px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.sidebar h2 { margin-bottom: 40px; font-size: 1.4rem; }
+.sidebar ul { list-style: none; }
+.sidebar ul li { margin-bottom: 15px; }
+.sidebar a { color: white; text-decoration: none; padding: 10px; display: block; border-radius: 5px; }
+.sidebar a.active { background: rgba(255,255,255,0.2); font-weight: bold; }
+
+/* Contenido Principal */
+.main-content { flex: 1; padding: 30px; }
+
+.welcome-section { margin-bottom: 30px; }
+.welcome-section h1 { color: var(--primary); }
+
+/* Grid de tarjetas */
+.tutoria-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+}
+
+.card {
+    background: var(--white);
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+
+/* Elementos de formulario */
+.form-group { margin-bottom: 15px; }
+input, textarea, select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    background: #fafafa;
+}
+
+.btn-primary {
+    width: 100%;
+    padding: 12px;
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+/* Lista de tutorías */
+.list-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.recent-item {
+    padding: 15px;
+    border-left: 4px solid var(--primary);
+    background: #f9f9f9;
+    margin-bottom: 10px;
+    border-radius: 0 6px 6px 0;
+}
+
+.item-info strong { display: block; color: var(--primary); }
+.item-info span { font-size: 0.85rem; color: #666; }
+
+.btn-export {
+    background: #27ae60;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+/* --- MEDIA QUERIES (Responsividad) --- */
+@media (max-width: 900px) {
+    .tutoria-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 600px) {
+    .dashboard-wrapper { flex-direction: column; }
+    .sidebar { width: 100%; height: auto; }
+    .main-content { padding: 15px; }
+}

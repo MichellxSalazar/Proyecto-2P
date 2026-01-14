@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notificaciones - Tutorías Académicas ULEAM</title>
+    <link rel="stylesheet" href="Notificaciones.css">
+    <script src="Notificaciones.js"></script>
+</head>
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div>
+            <h2>Tutorías Académicas</h2>
+            <ul>
+                <li><a href="Dashboard.html">Mis Tutorías</a></li>
+                <li><a href="Solicitud.html" onclick="mostrarFormularioTutoria()">Solicitar Tutoría</a></li>
+                <li><a href="Calendario.html">Calendario</a></li>
+                <li><a href="Notificaciones.html" class="active">Notificaciones</a></li>
+            </ul>
+        </div>
+        <div class="sidebar-footer">
+            <ul>
+                <li>
+                    <a href="Login.html" class="logout-menu-item">
+                        <span class="logout-icon">🚪</span>
+                        <span class="logout-text">Cerrar Sesión</span>
+                    </a>
+                </li>
+            </ul>
+            <p class="footer-text">© 2025 ULEAM</p>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="welcome-section">
+            <h1>Notificaciones</h1>
+            <p>Aquí podrás ver las notificaciones sobre el estado de tus tutorías, recordatorios y actualizaciones.</p>
+        </div>
+
+        <!-- Contenedor principal -->
+        <div class="main-container">
+            <!-- Notifications Section -->
+            <div class="notifications-section">
+                <div class="notifications-header">
+                    <h3>Últimas Notificaciones</h3>
+                    <span class="notification-count">3 nuevas</span>
+                </div>
+                <ul class="notification-list">
+                    <!-- Notificación de Tutoría Aceptada -->
+                    <li class="notification-item notification-accepted" data-id="1">
+                        <div class="notification-title">Tutoría aceptada</div>
+                        <div class="notification-description">El profesor Martínez ha aceptado tu solicitud de tutoría de Cálculo Diferencial.</div>
+                        <div class="notification-time">Hace 15 minutos</div>
+                    </li>
+
+                    <!-- Notificación de Recordatorio -->
+                    <li class="notification-item notification-reminder" data-id="2">
+                        <div class="notification-title">Recordatorio: Tutoría próxima</div>
+                        <div class="notification-description">Tu tutoría de Física con el profesor Rodríguez es mañana a las 2:00 PM.</div>
+                        <div class="notification-time">Hace 2 horas</div>
+                    </li>
+
+                    <!-- Notificación de Tutoría Rechazada -->
+                    <li class="notification-item notification-rejected" data-id="3">
+                        <div class="notification-title">Tutoría no disponible</div>
+                        <div class="notification-description">El profesor González no puede atender tu solicitud de tutoría de Álgebra en el horario solicitado.</div>
+                        <div class="notification-time">Hace 5 horas</div>
+                    </li>
+
+                    <!-- Notificación de Cambio de Horario -->
+                    <li class="notification-item notification-update" data-id="4">
+                        <div class="notification-title">Cambio de horario</div>
+                        <div class="notification-description">Tu tutoría de Química ha sido reagendada para el viernes a las 3:00 PM.</div>
+                        <div class="notification-time">Hace 1 día</div>
+                    </li>
+
+                    <!-- Notificación de Material Disponible -->
+                    <li class="notification-item notification-material" data-id="5">
+                        <div class="notification-title">Material disponible</div>
+                        <div class="notification-description">El profesor López ha compartido material de estudio para tu próxima tutoría de Estadística.</div>
+                        <div class="notification-time">Hace 2 días</div>
+                    </li>
+
+                    <!-- Notificación de Sistema -->
+                    <li class="notification-item notification-system" data-id="6">
+                        <div class="notification-title">Recordatorio del sistema</div>
+                        <div class="notification-description">Recuerda que puedes solicitar tutorías con hasta 3 días de anticipación.</div>
+                        <div class="notification-time">Hace 3 días</div>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Panel de detalles -->
+            <div class="details-section">
+                <div class="details-header">
+                    <h3>Detalles de la Notificación</h3>
+                </div>
+                <div class="details-content">
+                    <div class="no-selection">
+                        <div class="no-selection-icon">📢</div>
+                        <p>Selecciona una notificación para ver los detalles completos</p>
+                    </div>
+                    <div class="notification-info" id="notificationInfo" style="display: none;">
+                        <div class="info-item">
+                            <strong>Título:</strong>
+                            <span id="infoTitulo">-</span>
+                        </div>
+                        <div class="info-item">
+                            <strong>Descripción:</strong>
+                            <span id="infoDescripcion">-</span>
+                        </div>
+                        <div class="info-item">
+                            <strong>Fecha y Hora:</strong>
+                            <span id="infoFecha">-</span>
+                        </div>
+                        <div class="info-actions">
+                            <button class="btn-action" onclick="marcarComoLeida()">Marcar como leída</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

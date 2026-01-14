@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notificaciones | Tutorías ULEAM</title>
+    <link rel="stylesheet" href="Notificaciones Docente.css">
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <script src="Notificaciones Docente.js" defer></script>
+</head>
+<body>
+    <div id="app" class="dashboard-container">
+        <nav class="sidebar">
+            <div class="sidebar-top">
+                <h2>Panel de Control</h2>
+                <ul>
+                    <li><a href="Dashboard Docente.html">Mis Tutorías</a></li>
+                    <li><a href="Calendario Docente.html">Calendario</a></li>
+                    <li><a href="Notificaciones Docente.html" class="active">Notificaciones</a></li>
+                </ul>
+            </div>
+            <div class="sidebar-bottom">
+                <a href="Login.html" class="logout-link">🚪 Salir</a>
+            </div>
+        </nav>
+
+        <main class="main-content">
+            <header class="page-header">
+                <h1>Notificaciones Recibidas</h1>
+                <p>Gestiona las solicitudes de tus estudiantes</p>
+            </header>
+
+            <div class="content-split">
+                <section class="notifications-list card">
+                    <div v-for="(notif, id) in listaNotificaciones" 
+                         :key="id" 
+                         @click="seleccionar(id)"
+                         class="notification-card"
+                         :class="[notif.estado, { 'selected': seleccionadaId === id }]">
+                        <div class="notif-header">
+                            <span class="status-dot"></span>
+                            <strong>{{ notif.titulo }}</strong>
+                        </div>
+                        <p class="notif-preview">{{ notif.fecha }}</p>
+                    </div>
+                </section>
+
+                <section class="notification-detail card">
+                    <div v-if="notifSeleccionada" class="detail-view">
+                        <h3>{{ notifSeleccionada.titulo }}</h3>
+                        <p class="detail-date">📅 {{ notifSeleccionada.fecha }}</p>
+                        <hr>
+                        <p class="detail-desc">{{ notifSeleccionada.descripcion }}</p>
+                        
+                        <div class="action-buttons">
+                            <button v-if="notifSeleccionada.requiereAceptacion" 
+                                    @click="aceptar" 
+                                    class="btn btn-success">Aceptar Tutoría</button>
+                            
+                            <button v-if="notifSeleccionada.requiereAceptacion" 
+                                    @click="rechazar" 
+                                    class="btn btn-danger">Rechazar</button>
+                            
+                            <button v-if="!notifSeleccionada.leida" 
+                                    @click="marcarLeida" 
+                                    class="btn btn-primary">Marcar como leída</button>
+                        </div>
+                    </div>
+                    
+                    <div v-else class="empty-detail">
+                        <span class="big-icon">📢</span>
+                        <p>Selecciona una notificación para ver el contenido</p>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

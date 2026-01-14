@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel Estudiante | Tutorías ULEAM</title>
+    <link rel="stylesheet" href="Dashboard.css">
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <script src="Dashboard.js" defer></script>
+</head>
+<body>
+    <div id="app" class="app-layout">
+        <nav class="sidebar">
+            <div class="sidebar-top">
+                <h2>ULEAM Tutorías</h2>
+                <ul>
+                    <li><a href="Dashboard.html" class="active">Mis Tutorías</a></li>
+                    <li><a href="#">Solicitar Cita</a></li>
+                    <li><a href="#">Mi Historial</a></li>
+                </ul>
+            </div>
+            <div class="sidebar-bottom">
+                <a href="Login.html" class="logout-link">🚪 Cerrar Sesión</a>
+            </div>
+        </nav>
+
+        <main class="main-content">
+            <header class="main-header">
+                <h1>Panel del Estudiante</h1>
+                <p>Explora y únete a las tutorías disponibles.</p>
+            </header>
+
+            <section class="tutoria-grid">
+                <div v-for="(t, index) in tutoriasVisibles" :key="index" class="tutoria-card">
+                    <div class="card-badge">{{ t.materia }}</div>
+                    <div class="card-content">
+                        <h3>{{ t.nombre }}</h3>
+                        <p class="date">📅 {{ t.fecha }}</p>
+                        <p class="description">{{ t.descripcion }}</p>
+                    </div>
+                    <div class="card-footer">
+                        <button 
+                            @click="inscribir(index)" 
+                            :class="['btn-action', t.inscrito ? 'btn-success' : 'btn-primary']">
+                            {{ t.inscrito ? '✅ Inscrito' : 'Inscribirse ahora' }}
+                        </button>
+                    </div>
+                </div>
+                
+                <div v-if="tutoriasVisibles.length === 0" class="empty-state">
+                    <p>No hay tutorías programadas por el momento.</p>
+                </div>
+            </section>
+        </main>
+    </div>
+</body>
+</html>

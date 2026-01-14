@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calendario ULEAM | Gestión Docente</title>
+    <link rel="stylesheet" href="Calendario Docente.css">
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <script src="Calendario Docente.js" defer></script>
+</head>
+<body>
+    <div id="app" class="layout-container">
+        <aside class="sidebar">
+            <div>
+                <h2>Tutorías Académicas</h2>
+                <ul>
+                    <li><a href="Dashboard Docente.html">Mis Tutorías</a></li>
+                    <li><a href="Calendario Docente.html" class="active">Calendario</a></li>
+                    <li><a href="#">Notificaciones</a></li>
+                </ul>
+            </div>
+            <div class="sidebar-footer">
+                <a href="Login.html" class="logout-btn">🚪 Salir</a>
+                <p class="copyright">© 2025 ULEAM</p>
+            </div>
+        </aside>
+
+        <main class="content-area">
+            <header class="header-info">
+                <h1>Calendario de Tutorías</h1>
+                <p>Mes actual: <strong>{{ mesActualNombre }} {{ anioActual }}</strong></p>
+            </header>
+
+            <div class="calendar-layout">
+                <div class="card calendar-box">
+                    <div class="calendar-controls">
+                        <button @click="cambiarMes(-1)" class="nav-btn">◀ Anterior</button>
+                        <h3>{{ mesActualNombre }}</h3>
+                        <button @click="cambiarMes(1)" class="nav-btn">Siguiente ▶</button>
+                    </div>
+                    
+                    <div class="calendar-grid">
+                        <div v-for="dia in diasSemana" :key="dia" class="day-name">{{ dia }}</div>
+                        <div v-for="n in 31" :key="n" 
+                             class="day-cell" 
+                             :class="{ 'has-event': tieneEvento(n), 'selected': diaSeleccionado === n }"
+                             @click="seleccionarDia(n)">
+                            {{ n }}
+                            <div v-if="tieneEvento(n)" class="event-dot"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card details-box">
+                    <h3>Detalles del Día {{ diaSeleccionado }}</h3>
+                    <div v-if="eventoDelDia" class="event-info">
+                        <div class="info-tag"><strong>Título:</strong> {{ eventoDelDia.titulo }}</div>
+                        <div class="info-tag"><strong>Materia:</strong> {{ eventoDelDia.materia }}</div>
+                        <div class="info-tag"><strong>Hora:</strong> {{ eventoDelDia.hora }}</div>
+                        <p class="event-desc">{{ eventoDelDia.descripcion }}</p>
+                    </div>
+                    <div v-else class="empty-state">
+                        <span class="icon">📅</span>
+                        <p>No hay actividades programadas para este día.</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+</html>
